@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="riso">
+  <title>Mission Histoire : La Seconde Guerre mondiale (1939–1945)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Riso style tokens */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      --font-headline: 'Archivo', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* 2. Shared semantic, focus, scale, spacing, and motion tokens */
+      --positive: #126b42;
+      --positive-bg: #daf2e6;
+      --error-bg: #fde8e9;
+      --warning: #8a5000;
+      --focus: var(--primary);
+
+      --display-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--ink-border);
+    }
+    .masthead-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 44rem;
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      line-height: 1.2;
+    }
+    .stamp-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1.5px solid var(--outline);
+    }
+    .stamp-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1.5px solid var(--positive);
+    }
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.03;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: 0;
+    }
+    .masthead-sub {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      max-width: 58ch;
+    }
+
+    /* Navigation tabs */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      box-shadow: var(--offset-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .nav-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Riso Ink Block */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      animation: block-enter var(--dur-short) var(--ease-out) both;
+    }
+    .ink-block--blue {
+      box-shadow: var(--offset-blue);
+    }
+    .ink-block--yellow {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+    .ink-block--recessed {
+      background: var(--surface-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    @keyframes block-enter {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .btn-danger {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+      box-shadow: 3px 3px 0 var(--error);
+    }
+    .btn-danger.is-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .magenta-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .highlight-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 600;
+    }
+
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.is-visible { display: grid; gap: var(--space-lg); }
+
+    /* Intro / Start screen layout */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .form-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .input-field {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      flex: 1 1 220px;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .input-field:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--offset-sm);
+    }
+    .input-field.is-error {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+    .error-msg {
+      color: var(--error);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 0;
+      display: none;
+    }
+    .error-msg.is-visible {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .theme-list {
+      list-style: none;
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .theme-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .theme-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary);
+      background: var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    /* Live HUD Bar during quiz */
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .hud-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .hud-tile:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .hud-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.65rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Segmented 12-question progress strip */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+    }
+    .progress-pip {
+      height: 14px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-pip.is-current {
+      background: var(--primary-container);
+      transform: scaleY(1.2);
+    }
+    .progress-pip.is-correct {
+      background: var(--primary);
+    }
+    .progress-pip.is-wrong {
+      background: var(--secondary);
+    }
+
+    /* Question stage */
+    .quiz-stage-wrap {
+      container-type: inline-size;
+    }
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 60ch;
+    }
+    .question-hint {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    /* Options grid (QCM & Vrai/Faux) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    @container (min-width: 560px) {
+      .options-grid.is-two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 52px;
+      width: 100%;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      cursor: pointer;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: 3px 3px 0 var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: 3px 3px 0 var(--error);
+    }
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      flex-shrink: 0;
+    }
+
+    /* Interactive Match Pairs (Type C) */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    @container (min-width: 620px) {
+      .match-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      }
+    }
+    .match-col {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .match-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 48px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-sm);
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .match-card:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .match-card.is-picked {
+      background: var(--primary-container);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .match-card.is-paired {
+      background: var(--surface-container-high);
+    }
+    .match-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+    .is-item-correct {
+      background: var(--positive-bg) !important;
+      border-color: var(--positive) !important;
+      box-shadow: 3px 3px 0 var(--positive) !important;
+    }
+    .is-item-wrong {
+      background: var(--error-bg) !important;
+      border-color: var(--error) !important;
+      box-shadow: 3px 3px 0 var(--error) !important;
+    }
+
+    /* Interactive Camp Sorter (Axe vs Alliés) */
+    .sorter-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sorter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .sorter-country {
+      font-weight: 700;
+      min-width: 140px;
+    }
+    .sorter-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .camp-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .camp-btn.is-active-axe {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .camp-btn.is-active-allies {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    /* Interactive Chronological Order */
+    .order-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-sm);
+    }
+    .order-rank {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+    .order-text {
+      flex: 1 1 auto;
+      font-weight: 600;
+    }
+    .order-arrows {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      cursor: pointer;
+    }
+    .icon-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .icon-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Feedback Box (Spatial contiguity directly below question) */
+    .feedback-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      display: none;
+      gap: var(--space-sm);
+      animation: block-enter var(--dur-short) var(--ease-out) both;
+    }
+    .feedback-box.is-visible { display: grid; }
+    .feedback-box.is-positive {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: 4px 4px 0 var(--positive);
+    }
+    .feedback-box.is-negative {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: 4px 4px 0 var(--error);
+    }
+    .feedback-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .feedback-text {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* End screen / Reward Badge */
+    .result-hero {
+      display: grid;
+      grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .badge-medallion {
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .review-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .review-row:last-child { border-bottom: none; }
+
+    /* Teacher/Parent Results Table */
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .select-field {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .results-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .results-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    .results-table tbody tr.is-top-row {
+      background: var(--surface-container-high);
+    }
+    .pct-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 130px;
+    }
+    .pct-track {
+      flex: 1 1 auto;
+      height: 10px;
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .pct-fill {
+      height: 100%;
+      background: var(--primary);
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: grid;
+      justify-items: start;
+      gap: var(--space-md);
+      padding: var(--space-xl);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    /* Footer source note */
+    .source-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+      .result-hero {
+        grid-template-columns: 1fr;
+        justify-items: start;
+      }
+      .progress-strip {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="masthead">
+      <div class="masthead-title-wrap">
+        <div class="kicker-row">
+          <span class="stamp">Atelier Histoire</span>
+          <span class="stamp stamp-yellow">1939–1945</span>
+        </div>
+        <h1 class="misregister">Mission Histoire : Seconde Guerre mondiale</h1>
+        <p class="masthead-sub">Teste tes connaissances sur les grandes dates, les personnages clés, les deux camps et les notions essentielles du cours.</p>
+      </div>
+      <nav class="nav-bar" aria-label="Navigation principale">
+        <button type="button" id="tab-play" class="nav-btn is-active" onclick="switchView('play')">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>Jouer au quiz</span>
+        </button>
+        <button type="button" id="tab-results" class="nav-btn" onclick="switchView('results')">
+          <i data-lucide="clipboard-list" aria-hidden="true"></i>
+          <span>Tableau des résultats</span>
+          <span id="results-count-pill" class="count-pill">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- VIEW 1: PLAY (Intro -> Active Quiz -> End Reward) -->
+      <section id="view-play" class="view-panel is-visible" aria-label="Espace de jeu">
+
+        <!-- PHASE A: Mandatory First Name Entry -->
+        <div id="phase-intro" class="intro-grid">
+          <div class="ink-block">
+            <span class="stamp">Étape 1 — Identification</span>
+            <h2 class="section-title" style="margin-top: var(--space-sm);">Entre ton prénom pour démarrer la mission</h2>
+            <p style="margin-top: 0; max-width: 60ch;">
+              Tu vas répondre à <span class="highlight-yellow">12 défis variés</span> : choix multiples, vrai ou faux, classement des alliances et ligne du temps. Ton score et ton badge de réussite seront enregistrés dans le tableau de la classe.
+            </p>
+
+            <form id="start-form" class="form-group" onsubmit="handleStartSubmit(event)" novalidate>
+              <label for="player-name-input" class="form-label">Prénom du joueur ou de la joueuse (obligatoire)</label>
+              <div class="form-row">
+                <input
+                  type="text"
+                  id="player-name-input"
+                  class="input-field"
+                  maxlength="32"
+                  autocomplete="given-name"
+                  aria-describedby="name-error-msg"
+                >
+                <button type="submit" class="btn btn-primary">
+                  <span>Commencer le quiz</span>
+                  <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p id="name-error-msg" class="error-msg" role="alert">
+                <i data-lucide="alert-circle" aria-hidden="true"></i>
+                <span>Écris d'abord ton prénom pour pouvoir lancer la partie et enregistrer ton score.</span>
+              </p>
+            </form>
+          </div>
+
+          <aside class="ink-block ink-block--yellow" aria-label="Programme du quiz">
+            <span class="label-mono">Au programme du quiz</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Les 4 grands thèmes révisés</h3>
+            <ul class="theme-list">
+              <li class="theme-item">
+                <span class="theme-num">01</span>
+                <div>
+                  <strong>Grandes dates</strong><br>
+                  <span class="label-mono">3 sept. 1939 · 28 mai 1940 · 6 juin 1944 · 6 août 1945</span>
+                </div>
+              </li>
+              <li class="theme-item">
+                <span class="theme-num">02</span>
+                <div>
+                  <strong>Figures clés</strong><br>
+                  <span class="label-mono">Hitler · Churchill · De Gaulle · Eisenhower</span>
+                </div>
+              </li>
+              <li class="theme-item">
+                <span class="theme-num">03</span>
+                <div>
+                  <strong>Alliances &amp; combats</strong><br>
+                  <span class="label-mono">L'Axe contre les Alliés · Pearl Harbor · Overlord</span>
+                </div>
+              </li>
+              <li class="theme-item">
+                <span class="theme-num">04</span>
+                <div>
+                  <strong>Notions essentielles</strong><br>
+                  <span class="label-mono">La Résistance · La Shoah · La guerre froide</span>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- PHASE B: Active Quiz -->
+        <div id="phase-quiz" style="display: none;">
+          <div class="hud-bar" aria-live="polite">
+            <div class="hud-tile">
+              <span class="label-mono">Joueur</span>
+              <span id="hud-player-name" class="hud-value">—</span>
+              <span class="magenta-note">Mission en cours</span>
+            </div>
+            <div class="hud-tile">
+              <span class="label-mono">Progression</span>
+              <span id="hud-progress" class="hud-value">1 / 12</span>
+              <span id="hud-theme" class="magenta-note">Thème</span>
+            </div>
+            <div class="hud-tile">
+              <span class="label-mono">Score en direct</span>
+              <span id="hud-score" class="hud-value">0 / 12</span>
+              <span id="hud-percent" class="magenta-note">0 % de réussite</span>
+            </div>
+          </div>
+
+          <div id="progress-strip" class="progress-strip" aria-label="Avancement des 12 questions" style="margin-top: var(--space-md);"></div>
+
+          <div class="quiz-stage-wrap" style="margin-top: var(--space-md);">
+            <article class="ink-block ink-block--blue">
+              <div class="question-header">
+                <span id="q-type-stamp" class="stamp">Question</span>
+                <span id="q-number-label" class="label-mono">Question 1 sur 12</span>
+              </div>
+              <h2 id="q-prompt" class="question-prompt"></h2>
+              <p id="q-hint" class="question-hint"></p>
+
+              <div id="q-interactive-area"></div>
+
+              <div id="feedback-box" class="feedback-box" role="status" aria-live="polite">
+                <h3 id="feedback-title" class="feedback-title"></h3>
+                <p id="feedback-text" class="feedback-text"></p>
+              </div>
+
+              <div class="quiz-actions">
+                <button type="button" id="btn-quit-quiz" class="btn btn-outline" onclick="abortToIntro()">
+                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                  <span>Changer de joueur</span>
+                </button>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                  <button type="button" id="btn-validate" class="btn btn-primary" onclick="validateCurrentQuestion()">
+                    <span>Valider ma réponse</span>
+                    <i data-lucide="check" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" id="btn-next" class="btn btn-secondary" style="display: none;" onclick="goToNextQuestion()">
+                    <span id="btn-next-label">Question suivante</span>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- PHASE C: End Summary & Badge -->
+        <div id="phase-end" style="display: none;">
+          <div class="ink-block ink-block--yellow">
+            <div class="result-hero">
+              <div id="end-badge-svg" class="badge-medallion" aria-hidden="true"></div>
+              <div>
+                <div class="kicker-row">
+                  <span class="stamp">Mission accomplie</span>
+                  <span id="end-saved-tag" class="stamp stamp-positive">Score enregistré</span>
+                </div>
+                <h2 id="end-headline" class="section-title" style="margin-top: var(--space-sm);"></h2>
+                <p id="end-badge-desc" style="margin: 0; max-width: 58ch;"></p>
+
+                <div class="result-stats">
+                  <div class="hud-tile">
+                    <span class="label-mono">Score final</span>
+                    <span id="end-score" class="hud-value">0 / 12</span>
+                  </div>
+                  <div class="hud-tile">
+                    <span class="label-mono">Réussite</span>
+                    <span id="end-percent" class="hud-value">0 %</span>
+                  </div>
+                  <div class="hud-tile">
+                    <span class="label-mono">Badge obtenu</span>
+                    <span id="end-badge-name" class="hud-value" style="font-size: 1.25rem;">—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-outline" onclick="restartForNewPlayer()">
+                <i data-lucide="user-plus" aria-hidden="true"></i>
+                <span>Nouvelle partie</span>
+              </button>
+              <button type="button" class="btn btn-primary" onclick="switchView('results')">
+                <i data-lucide="clipboard-list" aria-hidden="true"></i>
+                <span>Voir le tableau des résultats</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ink-block">
+            <span class="label-mono">Bilan détaillé</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Tes réponses question par question</h3>
+            <ul id="end-review-list" class="review-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: RESULTS BOARD (For Teachers & Parents) -->
+      <section id="view-results" class="view-panel" aria-label="Tableau des résultats pour l'enseignant et les parents">
+        <div class="summary-cards">
+          <div class="ink-block">
+            <span class="label-mono">Parties enregistrées</span>
+            <div id="stat-total-players" class="hud-value" style="font-size: 2.25rem; margin-top: var(--space-xs);">0</div>
+            <span class="magenta-note">Élèves ayant terminé le quiz</span>
+          </div>
+          <div class="ink-block ink-block--yellow">
+            <span class="label-mono">Moyenne générale</span>
+            <div id="stat-avg-pct" class="hud-value" style="font-size: 2.25rem; margin-top: var(--space-xs);">—</div>
+            <span class="label-mono" style="color: var(--on-surface);">Pourcentage moyen de réussite</span>
+          </div>
+          <div class="ink-block ink-block--blue">
+            <span class="label-mono">Meilleur score</span>
+            <div id="stat-best-score" class="hud-value" style="font-size: 2.25rem; margin-top: var(--space-xs);">—</div>
+            <span id="stat-best-player" class="magenta-note">Aucune partie pour l'instant</span>
+          </div>
+        </div>
+
+        <div class="ink-block">
+          <div class="toolbar-row">
+            <div>
+              <span class="stamp">Suivi enseignant &amp; parents</span>
+              <h2 class="section-title" style="margin-top: var(--space-sm); margin-bottom: 0;">Tableau des résultats</h2>
+            </div>
+            <div class="toolbar-controls">
+              <div class="form-group" style="gap: var(--space-xs);">
+                <label for="filter-name-input" class="form-label">Filtrer par prénom</label>
+                <input
+                  type="text"
+                  id="filter-name-input"
+                  class="input-field"
+                  style="min-width: 170px;"
+                  oninput="renderResultsBoard()"
+                >
+              </div>
+              <div class="form-group" style="gap: var(--space-xs);">
+                <label for="sort-select" class="form-label">Trier par</label>
+                <select id="sort-select" class="select-field" onchange="renderResultsBoard()">
+                  <option value="date-desc">Date (plus récent)</option>
+                  <option value="score-desc">Score (plus élevé)</option>
+                  <option value="name-asc">Prénom (A à Z)</option>
+                </select>
+              </div>
+              <button type="button" id="btn-export-csv" class="btn btn-secondary" onclick="exportResultsCsv()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span>Exporter CSV</span>
+              </button>
+              <button type="button" id="btn-clear-results" class="btn btn-danger" onclick="clearAllResults(this)">
+                <i data-lucide="trash-2" aria-hidden="true"></i>
+                <span>Effacer tout</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="results-table-container" style="margin-top: var(--space-lg);"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      <span>Sources pédagogiques : fiches de cours, carte mentale, exercices et évaluations « La Seconde Guerre mondiale » (niveaux 1 et 2).</span>
+      <span>Sauvegarde locale sécurisée des résultats de la classe.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA: 12 Questions grounded in the course materials (template literals)
+       ========================================================================= */
+    const QUESTIONS = [
+      {
+        id: `q1`,
+        theme: `Grandes dates`,
+        type: `mcq`,
+        typeLabel: `Choix multiple`,
+        prompt: `Que se passe-t-il le 3 septembre 1939, au lendemain de l'invasion de la Pologne par l'Allemagne ?`,
+        hint: `Choisis la bonne réponse parmi les 4 propositions.`,
+        options: [
+          `La France et l'Angleterre déclarent la guerre à l'Allemagne`,
+          `Le débarquement de Normandie commence`,
+          `La Belgique signe sa capitulation`,
+          `Le traité de Versailles est signé`
+        ],
+        correctIndex: 0,
+        explanation: `Le 3 septembre 1939, la France et le Royaume-Uni (l'Angleterre) déclarent la guerre à l'Allemagne après avoir exigé en vain l'évacuation immédiate de la Pologne. C'est le début de la Seconde Guerre mondiale.`
+      },
+      {
+        id: `q2`,
+        theme: `Grandes dates`,
+        type: `mcq`,
+        typeLabel: `Choix multiple`,
+        prompt: `Après l'offensive allemande de la « guerre éclair », quel événement dramatique touche la Belgique le 28 mai 1940 ?`,
+        hint: `Pense à la chronologie du printemps 1940 en Europe de l'Ouest.`,
+        options: [
+          `La libération de Bruxelles`,
+          `La capitulation de la Belgique`,
+          `Le début de l'offensive des Ardennes`,
+          `La déclaration de guerre froide`
+        ],
+        correctIndex: 1,
+        explanation: `Le 28 mai 1940, après dix-huit jours de combats face à l'avancée rapide de l'armée allemande, la Belgique doit capituler. La France est à son tour occupée peu après.`
+      },
+      {
+        id: `q3`,
+        theme: `Figures clés`,
+        type: `tf`,
+        typeLabel: `Vrai ou Faux`,
+        prompt: `Vrai ou Faux : Charles de Gaulle était un général anglais qui dirigeait le Royaume-Uni.`,
+        hint: `Souviens-toi de son célèbre appel à la radio en 1940.`,
+        options: [`Vrai`, `Faux`],
+        correctIndex: 1,
+        explanation: `C'est faux ! Charles de Gaulle était un général français. Refusant la défaite en 1940, il a lancé à la radio un appel à la Résistance pour affirmer que la France vaincrait dans l'avenir.`
+      },
+      {
+        id: `q4`,
+        theme: `Figures clés`,
+        type: `match`,
+        typeLabel: `Association`,
+        prompt: `Relie chacune des 4 figures clés à son rôle historique pendant la Seconde Guerre mondiale.`,
+        hint: `Clique sur un personnage à gauche, puis sur son rôle à droite.`,
+        pairs: [
+          { left: `Adolf Hitler`, right: `Chancelier allemand, chef du régime nazi et de sa politique d'expansion` },
+          { left: `Winston Churchill`, right: `Premier ministre britannique, symbole de la résistance du Royaume-Uni` },
+          { left: `Charles de Gaulle`, right: `Général français qui appelle à la Résistance dès 1940` },
+          { left: `Dwight D. Eisenhower`, right: `Général américain qui ordonne le débarquement en Normandie` }
+        ],
+        explanation: `Bravo si tu as tout associé ! Hitler dirigeait l'Allemagne nazie, Churchill le Royaume-Uni, le général de Gaulle la France libre, et le général Eisenhower a commandé le débarquement allié en Normandie.`
+      },
+      {
+        id: `q5`,
+        theme: `Les deux camps`,
+        type: `camps`,
+        typeLabel: `Classement par camp`,
+        prompt: `Classe chaque pays dans son alliance principale : l'Axe ou les Alliés.`,
+        hint: `Sélectionne « Axe » ou « Alliés » pour chacun des 6 pays.`,
+        items: [
+          { name: `Allemagne (IIIe Reich)`, camp: `axe` },
+          { name: `Royaume-Uni`, camp: `allies` },
+          { name: `Italie`, camp: `axe` },
+          { name: `États-Unis`, camp: `allies` },
+          { name: `Japon`, camp: `axe` },
+          { name: `URSS`, camp: `allies` }
+        ],
+        explanation: `L'Axe réunissait l'Allemagne, l'Italie et le Japon. Face à eux, les Alliés regroupaient notamment le Royaume-Uni, la France (puis la France libre), rejoints durant le conflit par l'URSS et les États-Unis.`
+      },
+      {
+        id: `q6`,
+        theme: `Les deux camps`,
+        type: `tf`,
+        typeLabel: `Vrai ou Faux`,
+        prompt: `Vrai ou Faux : Ce sont les Américains qui ont bombardé la base de Pearl Harbor.`,
+        hint: `Attention au piège sur l'attaque de Pearl Harbor !`,
+        options: [`Vrai`, `Faux`],
+        correctIndex: 1,
+        explanation: `C'est faux ! C'est le Japon qui a bombardé la base américaine de Pearl Harbor. En revanche, les États-Unis ont conçu et produit le char de combat M4 Sherman pour les Alliés.`
+      },
+      {
+        id: `q7`,
+        theme: `La Résistance`,
+        type: `mcq`,
+        typeLabel: `Choix multiple`,
+        prompt: `Pendant l'Occupation, qu'appelaient-on les « maquis » et à quoi servait le « Ronéo » ?`,
+        hint: `Pense aux actions clandestines des résistants.`,
+        options: [
+          `Des chars de combat et un avion de chasse`,
+          `Des groupes de résistants cachés et une machine à imprimer des tracts à l'alcool`,
+          `Des traités de paix et un poste de radio anglais`,
+          `Des lignes de défense allemandes et un uniforme militaire`
+        ],
+        correctIndex: 1,
+        explanation: `Les maquis étaient des groupes de résistants qui luttaient contre l'occupant (par exemple par le sabotage des communications). Le Ronéo était une machine utilisant l'alcool pour reproduire des journaux et tracts clandestins.`
+      },
+      {
+        id: `q8`,
+        theme: `La Shoah`,
+        type: `mcq`,
+        typeLabel: `Choix multiple`,
+        prompt: `Qu'est-ce que la Shoah, mise en œuvre par les Nazis avec « la solution finale » à partir de 1942 ?`,
+        hint: `Retrouve la définition exacte vue en cours.`,
+        options: [
+          `Le nom d'une bataille navale dans le Pacifique`,
+          `Le génocide d'environ 6 millions de Juifs commis par les Nazis`,
+          `Une alliance économique entre pays européens après 1945`,
+          `Le plan de débarquement sur les plages de France`
+        ],
+        correctIndex: 1,
+        explanation: `La Shoah est le génocide des Juifs commis par les Nazis pendant la Seconde Guerre mondiale. Près de 6 millions d'hommes, de femmes et d'enfants ont péri dans les ghettos, les camps de concentration et les camps d'extermination comme Auschwitz-Birkenau.`
+      },
+      {
+        id: `q9`,
+        theme: `Grandes dates`,
+        type: `mcq`,
+        typeLabel: `Choix multiple`,
+        prompt: `À l'aube du 6 juin 1944, que lance le général Eisenhower sur les plages de Normandie en France ?`,
+        hint: `Son nom de code signifie « suzerain » en français.`,
+        options: [
+          `L'opération Overlord, le plus grand débarquement allié de l'Histoire`,
+          `La drôle de guerre le long de la frontière belge`,
+          `Les procès de Nuremberg contre les dirigeants nazis`,
+          `La signature de l'armistice avec le Japon`
+        ],
+        correctIndex: 0,
+        explanation: `Le 6 juin 1944, près de 5 000 navires, 130 000 hommes et 10 000 avions participent à l'opération Overlord sur les plages de Normandie. Cet événement marque le début de la libération de l'Europe (suivi de la libération de Paris le 25 août 1944).`
+      },
+      {
+        id: `q10`,
+        theme: `Chronologie`,
+        type: `order`,
+        typeLabel: `Ordre chronologique`,
+        prompt: `Remets ces 4 événements majeurs dans l'ordre chronologique, du plus ancien (1) au plus récent (4).`,
+        hint: `Utilise les flèches pour monter ou descendre chaque événement.`,
+        initialOrder: [
+          `Le débarquement en Normandie`,
+          `La guerre est déclarée par la France et l'Angleterre`,
+          `Le bombardement atomique d'Hiroshima`,
+          `La capitulation de la Belgique`
+        ],
+        correctOrder: [
+          `La guerre est déclarée par la France et l'Angleterre`,
+          `La capitulation de la Belgique`,
+          `Le débarquement en Normandie`,
+          `Le bombardement atomique d'Hiroshima`
+        ],
+        explanation: `L'ordre exact est : 1) Déclaration de guerre le 3 septembre 1939 ; 2) Capitulation de la Belgique le 28 mai 1940 ; 3) Débarquement en Normandie le 6 juin 1944 ; 4) Bombardement d'Hiroshima le 6 août 1945.`
+      },
+      {
+        id: `q11`,
+        theme: `Grandes dates`,
+        type: `mcq`,
+        typeLabel: `Choix multiple`,
+        prompt: `Quel événement dramatique marque le 6 août 1945 et précède de peu la fin de la Seconde Guerre mondiale ?`,
+        hint: `Cet événement a eu lieu au Japon.`,
+        options: [
+          `La libération de Paris`,
+          `Le bombardement atomique de la ville d'Hiroshima`,
+          `L'invasion de la Pologne`,
+          `Le lancement de « la solution finale »`
+        ],
+        correctIndex: 1,
+        explanation: `Le 6 août 1945, les États-Unis larguent une bombe atomique sur Hiroshima au Japon. La Seconde Guerre mondiale s'achève en 1945 après avoir causé près de 50 millions de morts, dont de nombreux civils.`
+      },
+      {
+        id: `q12`,
+        theme: `Après-guerre`,
+        type: `mcq`,
+        typeLabel: `Choix multiple`,
+        prompt: `Après les procès de Nuremberg en octobre 1945, qu'est-ce que la « guerre froide » qui commence en mars 1947 ?`,
+        hint: `Pense aux deux grandes puissances victorieuses de 1945.`,
+        options: [
+          `Une guerre uniquement combattue en hiver dans les Ardennes`,
+          `Une période de tensions entre les États-Unis et l'URSS cherchant à imposer leurs idées au monde`,
+          `Le nom donné à la drôle de guerre de 1939`,
+          `Une crise économique qui appauvrit l'Europe en 1929`
+        ],
+        correctIndex: 1,
+        explanation: `À partir du 12 mars 1947, la guerre froide oppose deux grands blocs (notamment les États-Unis et l'URSS) qui cherchent à imposer leurs idées et leur modèle au monde sans s'affronter directement par les armes.`
+      }
+    ];
+
+    /* =========================================================================
+       STATE
+       ========================================================================= */
+    const appState = {
+      records: [], // persisted: [{ id, name, score, total, percent, badgeTitle, badgeTier, dateIso }]
+      currentPlayer: ``,
+      currentIndex: 0,
+      score: 0,
+      answersLog: [], // [{ questionId, prompt, isCorrect }]
+      questionAnswered: false,
+      selectedOption: null, // for mcq & tf
+      matchSelectedLeft: null,
+      matchPairs: {}, // leftIndex -> rightIndex
+      campSelections: {}, // itemIndex -> 'axe' | 'allies'
+      orderList: [] // array of strings for order question
+    };
+
+    /* =========================================================================
+       PERSISTENCE HELPERS (notebookAppApi ONLY)
+       ========================================================================= */
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.records)) {
+            appState.records = saved.records;
+          }
+        }
+      } catch (err) {
+        console.error(`Erreur lors du chargement des résultats :`, err);
+      }
+    }
+
+    async function savePersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            records: appState.records
+          });
+        }
+      } catch (err) {
+        console.error(`Erreur lors de la sauvegarde des résultats :`, err);
+      }
+    }
+
+    /* =========================================================================
+       BADGES & FORMATTING
+       ========================================================================= */
+    function computeBadge(percent) {
+      if (percent >= 90) {
+        return {
+          tier: `gold`,
+          title: `Grand Historien`,
+          desc: `Maîtrise exceptionnelle ! Tu connais parfaitement les dates, les personnages et les notions clés de 1939–1945.`
+        };
+      }
+      if (percent >= 70) {
+        return {
+          tier: `silver`,
+          title: `Messager de la Mémoire`,
+          desc: `Très beau parcours ! Tu as retenu l'essentiel du cours sur la Seconde Guerre mondiale.`
+        };
+      }
+      if (percent >= 50) {
+        return {
+          tier: `bronze`,
+          title: `Apprenti Chroniqueur`,
+          desc: `Bon début ! Quelques révisions sur les dates et les camps te feront viser le sommet.`
+        };
+      }
+      return {
+        tier: `explorer`,
+        title: `Explorateur en Herbe`,
+        desc: `C'est en s'entraînant qu'on progresse ! Relis les explications de chaque question et retente ta chance.`
+      };
+    }
+
+    function renderBadgeSvg(tier) {
+      let medalFill = `var(--primary-container)`;
+      let ribbonFill = `var(--primary)`;
+      let starFill = `var(--secondary)`;
+      let labelText = `OR`;
+
+      if (tier === `silver`) {
+        medalFill = `var(--surface-container-low)`;
+        ribbonFill = `var(--primary)`;
+        starFill = `var(--primary)`;
+        labelText = `ARGENT`;
+      } else if (tier === `bronze`) {
+        medalFill = `var(--surface-container)`;
+        ribbonFill = `var(--secondary)`;
+        starFill = `var(--tertiary)`;
+        labelText = `BRONZE`;
+      } else if (tier === `explorer`) {
+        medalFill = `var(--surface-container-low)`;
+        ribbonFill = `var(--secondary)`;
+        starFill = `var(--primary)`;
+        labelText = `DÉBUT`;
+      }
+
+      return `
+        <svg viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Badge ${labelText}">
+          <polygon points="48,14 66,14 76,68 48,68" fill="${ribbonFill}" stroke="var(--outline)" stroke-width="3"/>
+          <polygon points="94,14 112,14 112,68 84,68" fill="${ribbonFill}" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="84" cy="96" r="46" fill="var(--outline)"/>
+          <circle cx="80" cy="92" r="46" fill="${medalFill}" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="80" cy="92" r="36" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4"/>
+          <polygon points="80,64 87,81 105,82 91,94 95,112 80,102 65,112 69,94 55,82 73,81" fill="${starFill}" stroke="var(--outline)" stroke-width="2.5"/>
+          <rect x="48" y="124" width="64" height="20" rx="4" fill="var(--on-surface)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="80" y="138" text-anchor="middle" fill="var(--surface-container-low)" font-family="Space Mono, monospace" font-size="11" font-weight="700">${labelText}</text>
+        </svg>
+      `;
+    }
+
+    function formatFrenchDate(isoStr) {
+      try {
+        const d = new Date(isoStr);
+        return d.toLocaleString(`fr-FR`, {
+          day: `2-digit`,
+          month: `2-digit`,
+          year: `numeric`,
+          hour: `2-digit`,
+          minute: `2-digit`
+        });
+      } catch (e) {
+        return isoStr;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    /* =========================================================================
+       NAVIGATION & VIEW SWITCHING
+       ========================================================================= */
+    function switchView(viewName) {
+      const playPanel = document.getElementById(`view-play`);
+      const resultsPanel = document.getElementById(`view-results`);
+      const tabPlay = document.getElementById(`tab-play`);
+      const tabResults = document.getElementById(`tab-results`);
+
+      if (!playPanel || !resultsPanel || !tabPlay || !tabResults) return;
+
+      if (viewName === `results`) {
+        playPanel.classList.remove(`is-visible`);
+        resultsPanel.classList.add(`is-visible`);
+        tabPlay.classList.remove(`is-active`);
+        tabResults.classList.add(`is-active`);
+        renderResultsBoard();
+      } else {
+        resultsPanel.classList.remove(`is-visible`);
+        playPanel.classList.add(`is-visible`);
+        tabResults.classList.remove(`is-active`);
+        tabPlay.classList.add(`is-active`);
+      }
+      refreshIcons();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function updateResultsCountPill() {
+      const pill = document.getElementById(`results-count-pill`);
+      if (pill) pill.textContent = String(appState.records.length);
+    }
+
+    /* =========================================================================
+       QUIZ LIFECYCLE
+       ========================================================================= */
+    function handleStartSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById(`player-name-input`);
+      const errorMsg = document.getElementById(`name-error-msg`);
+      if (!input || !errorMsg) return;
+
+      const rawName = input.value.trim();
+      if (rawName.length === 0) {
+        input.classList.add(`is-error`);
+        errorMsg.classList.add(`is-visible`);
+        input.focus();
+        return;
+      }
+
+      input.classList.remove(`is-error`);
+      errorMsg.classList.remove(`is-visible`);
+
+      appState.currentPlayer = rawName;
+      appState.currentIndex = 0;
+      appState.score = 0;
+      appState.answersLog = [];
+
+      showPhase(`quiz`);
+      renderCurrentQuestion();
+    }
+
+    function showPhase(phase) {
+      const intro = document.getElementById(`phase-intro`);
+      const quiz = document.getElementById(`phase-quiz`);
+      const end = document.getElementById(`phase-end`);
+      if (!intro || !quiz || !end) return;
+
+      intro.style.display = phase === `intro` ? `grid` : `none`;
+      quiz.style.display = phase === `quiz` ? `block` : `none`;
+      end.style.display = phase === `end` ? `grid` : `none`;
+      refreshIcons();
+    }
+
+    function abortToIntro() {
+      showPhase(`intro`);
+      const input = document.getElementById(`player-name-input`);
+      if (input) input.focus();
+    }
+
+    function restartForNewPlayer() {
+      const input = document.getElementById(`player-name-input`);
+      if (input) input.value = ``;
+      showPhase(`intro`);
+      if (input) input.focus();
+    }
+
+    /* =========================================================================
+       RENDER CURRENT QUESTION & INTERACTIVE TYPES
+       ========================================================================= */
+    function updateHud() {
+      const q = QUESTIONS[appState.currentIndex];
+      const nameEl = document.getElementById(`hud-player-name`);
+      const progEl = document.getElementById(`hud-progress`);
+      const themeEl = document.getElementById(`hud-theme`);
+      const scoreEl = document.getElementById(`hud-score`);
+      const pctEl = document.getElementById(`hud-percent`);
+
+      if (nameEl) nameEl.textContent = appState.currentPlayer;
+      if (progEl) progEl.textContent = `${appState.currentIndex + 1} / ${QUESTIONS.length}`;
+      if (themeEl && q) themeEl.textContent = q.theme;
+      if (scoreEl) scoreEl.textContent = `${appState.score} / ${QUESTIONS.length}`;
+
+      const answeredCount = appState.answersLog.length;
+      const livePct = answeredCount > 0 ? Math.round((appState.score / answeredCount) * 100) : 0;
+      if (pctEl) {
+        pctEl.textContent = answeredCount > 0 ? `${livePct} % de réussite` : `Prêt à démarrer`;
+      }
+
+      const strip = document.getElementById(`progress-strip`);
+      if (strip) {
+        strip.innerHTML = QUESTIONS.map((item, idx) => {
+          const logged = appState.answersLog[idx];
+          let cls = `progress-pip`;
+          if (logged) {
+            cls += logged.isCorrect ? ` is-correct` : ` is-wrong`;
+          } else if (idx === appState.currentIndex) {
+            cls += ` is-current`;
+          }
+          return `<div class="${cls}" title="Question ${idx + 1}"></div>`;
+        }).join(``);
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      appState.questionAnswered = false;
+      appState.selectedOption = null;
+      appState.matchSelectedLeft = null;
+      appState.matchPairs = {};
+      appState.campSelections = {};
+      appState.orderList = q.initialOrder ? q.initialOrder.slice() : [];
+
+      updateHud();
+
+      const stampEl = document.getElementById(`q-type-stamp`);
+      const numEl = document.getElementById(`q-number-label`);
+      const promptEl = document.getElementById(`q-prompt`);
+      const hintEl = document.getElementById(`q-hint`);
+      const areaEl = document.getElementById(`q-interactive-area`);
+      const fbBox = document.getElementById(`feedback-box`);
+      const btnVal = document.getElementById(`btn-validate`);
+      const btnNext = document.getElementById(`btn-next`);
+
+      if (stampEl) stampEl.textContent = `${q.theme} · ${q.typeLabel}`;
+      if (numEl) numEl.textContent = `Question ${appState.currentIndex + 1} sur ${QUESTIONS.length}`;
+      if (promptEl) promptEl.textContent = q.prompt;
+      if (hintEl) hintEl.textContent = q.hint;
+
+      if (fbBox) {
+        fbBox.className = `feedback-box`;
+      }
+      if (btnVal) {
+        btnVal.style.display = `inline-flex`;
+        btnVal.disabled = true;
+      }
+      if (btnNext) {
+        btnNext.style.display = `none`;
+      }
+
+      if (!areaEl) return;
+
+      if (q.type === `mcq` || q.type === `tf`) {
+        const letters = [`A`, `B`, `C`, `D`];
+        const twoCol = q.type === `tf` ? ` is-two-col` : ``;
+        areaEl.innerHTML = `
+          <div class="options-grid${twoCol}">
+            ${q.options.map((opt, idx) => `
+              <button type="button" class="option-btn" data-opt-idx="${idx}" onclick="selectChoice(${idx})">
+                <span>${escapeHtml(opt)}</span>
+                <span class="option-key">${q.type === `tf` ? (idx === 0 ? `V` : `F`) : letters[idx]}</span>
+              </button>
+            `).join(``)}
+          </div>
+        `;
+      } else if (q.type === `match`) {
+        renderMatchInterface();
+      } else if (q.type === `camps`) {
+        renderCampsInterface();
+      } else if (q.type === `order`) {
+        renderOrderInterface();
+        if (btnVal) btnVal.disabled = false;
+      }
+      refreshIcons();
+    }
+
+    function selectChoice(idx) {
+      if (appState.questionAnswered) return;
+      appState.selectedOption = idx;
+      const buttons = document.querySelectorAll(`#q-interactive-area .option-btn`);
+      buttons.forEach((btn, i) => {
+        btn.classList.toggle(`is-selected`, i === idx);
+      });
+      const btnVal = document.getElementById(`btn-validate`);
+      if (btnVal) btnVal.disabled = false;
+    }
+
+    /* --- Type: Match --- */
+    const MATCH_RIGHT_SHUFFLED_ORDER = [2, 0, 3, 1];
+
+    function renderMatchInterface() {
+      const q = QUESTIONS[appState.currentIndex];
+      const areaEl = document.getElementById(`q-interactive-area`);
+      if (!q || !areaEl) return;
+
+      const pairBadgeForRight = (rightIdx) => {
+        const foundLeft = Object.keys(appState.matchPairs).find((k) => appState.matchPairs[k] === rightIdx);
+        return foundLeft !== undefined ? Number(foundLeft) + 1 : null;
+      };
+
+      areaEl.innerHTML = `
+        <div class="match-grid">
+          <div class="match-col">
+            <span class="label-mono">1. Personnages</span>
+            ${q.pairs.map((p, lIdx) => {
+              const isPicked = appState.matchSelectedLeft === lIdx;
+              const isPaired = appState.matchPairs[lIdx] !== undefined;
+              let cls = `match-card`;
+              if (appState.questionAnswered) {
+                cls += appState.matchPairs[lIdx] === lIdx ? ` is-item-correct` : ` is-item-wrong`;
+              } else if (isPicked) {
+                cls += ` is-picked`;
+              } else if (isPaired) {
+                cls += ` is-paired`;
+              }
+              return `
+                <button type="button" class="${cls}" ${appState.questionAnswered ? `disabled` : ``} onclick="pickMatchLeft(${lIdx})">
+                  <span>${escapeHtml(p.left)}</span>
+                  <span class="match-badge">${lIdx + 1}</span>
+                </button>
+              `;
+            }).join(``)}
+          </div>
+          <div class="match-col">
+            <span class="label-mono">2. Rôles historiques</span>
+            ${MATCH_RIGHT_SHUFFLED_ORDER.map((rIdx) => {
+              const linkedNum = pairBadgeForRight(rIdx);
+              let cls = `match-card${linkedNum ? ` is-paired` : ``}`;
+              if (appState.questionAnswered) {
+                const isRightMatch = linkedNum !== null && Number(linkedNum) - 1 === rIdx;
+                cls = `match-card ${isRightMatch ? `is-item-correct` : `is-item-wrong`}`;
+              }
+              return `
+                <button type="button" class="${cls}" ${appState.questionAnswered ? `disabled` : ``} onclick="pickMatchRight(${rIdx})">
+                  <span>${escapeHtml(q.pairs[rIdx].right)}</span>
+                  <span class="match-badge">${linkedNum ? `#${linkedNum}` : `?`}</span>
+                </button>
+              `;
+            }).join(``)}
+          </div>
+        </div>
+      `;
+
+      const btnVal = document.getElementById(`btn-validate`);
+      if (btnVal && !appState.questionAnswered) {
+        btnVal.disabled = Object.keys(appState.matchPairs).length < q.pairs.length;
+      }
+    }
+
+    function pickMatchLeft(lIdx) {
+      if (appState.questionAnswered) return;
+      appState.matchSelectedLeft = lIdx;
+      renderMatchInterface();
+    }
+
+    function pickMatchRight(rIdx) {
+      if (appState.questionAnswered) return;
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      let leftIdx = appState.matchSelectedLeft;
+      if (leftIdx === null) {
+        // Auto-select first unpaired left item for smooth UX
+        for (let i = 0; i < q.pairs.length; i++) {
+          if (appState.matchPairs[i] === undefined) {
+            leftIdx = i;
+            break;
+          }
+        }
+      }
+      if (leftIdx === null) return;
+
+      // Remove rIdx if already assigned to another left item
+      Object.keys(appState.matchPairs).forEach((k) => {
+        if (appState.matchPairs[k] === rIdx) {
+          delete appState.matchPairs[k];
+        }
+      });
+
+      appState.matchPairs[leftIdx] = rIdx;
+      appState.matchSelectedLeft = null;
+      renderMatchInterface();
+    }
+
+    /* --- Type: Camps (Axe vs Alliés) --- */
+    function renderCampsInterface() {
+      const q = QUESTIONS[appState.currentIndex];
+      const areaEl = document.getElementById(`q-interactive-area`);
+      if (!q || !areaEl) return;
+
+      areaEl.innerHTML = `
+        <div class="sorter-list">
+          ${q.items.map((item, idx) => {
+            const chosen = appState.campSelections[idx];
+            let rowCls = `sorter-row`;
+            if (appState.questionAnswered) {
+              rowCls += chosen === item.camp ? ` is-item-correct` : ` is-item-wrong`;
+            }
+            return `
+              <div class="${rowCls}">
+                <span class="sorter-country">${escapeHtml(item.name)}</span>
+                <div class="sorter-choices">
+                  <button type="button" class="camp-btn${chosen === `axe` ? ` is-active-axe` : ``}" ${appState.questionAnswered ? `disabled` : ``} onclick="setCampChoice(${idx}, 'axe')">
+                    L'Axe
+                  </button>
+                  <button type="button" class="camp-btn${chosen === `allies` ? ` is-active-allies` : ``}" ${appState.questionAnswered ? `disabled` : ``} onclick="setCampChoice(${idx}, 'allies')">
+                    Les Alliés
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join(``)}
+        </div>
+      `;
+
+      const btnVal = document.getElementById(`btn-validate`);
+      if (btnVal && !appState.questionAnswered) {
+        btnVal.disabled = Object.keys(appState.campSelections).length < q.items.length;
+      }
+    }
+
+    function setCampChoice(itemIdx, camp) {
+      if (appState.questionAnswered) return;
+      appState.campSelections[itemIdx] = camp;
+      renderCampsInterface();
+    }
+
+    /* --- Type: Chronological Order --- */
+    function renderOrderInterface() {
+      const q = QUESTIONS[appState.currentIndex];
+      const areaEl = document.getElementById(`q-interactive-area`);
+      if (!areaEl) return;
+
+      areaEl.innerHTML = `
+        <div class="order-list">
+          ${appState.orderList.map((label, idx) => {
+            let itemCls = `order-item`;
+            if (appState.questionAnswered && q && q.correctOrder) {
+              itemCls += q.correctOrder[idx] === label ? ` is-item-correct` : ` is-item-wrong`;
+            }
+            return `
+              <div class="${itemCls}">
+                <span class="order-rank">${idx + 1}</span>
+                <span class="order-text">${escapeHtml(label)}</span>
+                <div class="order-arrows">
+                  <button type="button" class="icon-btn" aria-label="Monter" ${idx === 0 || appState.questionAnswered ? `disabled` : ``} onclick="moveOrderItem(${idx}, -1)">
+                    <i data-lucide="arrow-up" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="icon-btn" aria-label="Descendre" ${idx === appState.orderList.length - 1 || appState.questionAnswered ? `disabled` : ``} onclick="moveOrderItem(${idx}, 1)">
+                    <i data-lucide="arrow-down" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join(``)}
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    function moveOrderItem(idx, delta) {
+      if (appState.questionAnswered) return;
+      const target = idx + delta;
+      if (target < 0 || target >= appState.orderList.length) return;
+      const copy = appState.orderList.slice();
+      const tmp = copy[idx];
+      copy[idx] = copy[target];
+      copy[target] = tmp;
+      appState.orderList = copy;
+      renderOrderInterface();
+    }
+
+    /* =========================================================================
+       VALIDATION & EXPLANATORY FEEDBACK
+       ========================================================================= */
+    function validateCurrentQuestion() {
+      if (appState.questionAnswered) return;
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      let isCorrect = false;
+
+      if (q.type === `mcq` || q.type === `tf`) {
+        if (appState.selectedOption === null) return;
+        isCorrect = appState.selectedOption === q.correctIndex;
+        const buttons = document.querySelectorAll(`#q-interactive-area .option-btn`);
+        buttons.forEach((btn, i) => {
+          btn.disabled = true;
+          btn.classList.remove(`is-selected`);
+          if (i === q.correctIndex) {
+            btn.classList.add(`is-correct`);
+          } else if (i === appState.selectedOption && !isCorrect) {
+            btn.classList.add(`is-wrong`);
+          }
+        });
+      } else if (q.type === `match`) {
+        isCorrect = q.pairs.every((p, idx) => appState.matchPairs[idx] === idx);
+        appState.questionAnswered = true;
+        renderMatchInterface();
+      } else if (q.type === `camps`) {
+        isCorrect = q.items.every((item, idx) => appState.campSelections[idx] === item.camp);
+        appState.questionAnswered = true;
+        renderCampsInterface();
+      } else if (q.type === `order`) {
+        isCorrect = q.correctOrder.every((txt, idx) => appState.orderList[idx] === txt);
+        appState.questionAnswered = true;
+        renderOrderInterface();
+      }
+
+      appState.questionAnswered = true;
+      if (isCorrect) {
+        appState.score += 1;
+      }
+      appState.answersLog.push({
+        questionId: q.id,
+        theme: q.theme,
+        prompt: q.prompt,
+        isCorrect: isCorrect
+      });
+
+      updateHud();
+
+      const fbBox = document.getElementById(`feedback-box`);
+      const fbTitle = document.getElementById(`feedback-title`);
+      const fbText = document.getElementById(`feedback-text`);
+      const btnVal = document.getElementById(`btn-validate`);
+      const btnNext = document.getElementById(`btn-next`);
+      const btnNextLbl = document.getElementById(`btn-next-label`);
+
+      if (fbBox && fbTitle && fbText) {
+        fbBox.className = `feedback-box is-visible ${isCorrect ? `is-positive` : `is-negative`}`;
+        fbTitle.innerHTML = isCorrect
+          ? `<i data-lucide="check-circle-2" aria-hidden="true"></i><span>Bravo, bonne réponse ! (+1 point)</span>`
+          : `<i data-lucide="x-circle" aria-hidden="true"></i><span>Pas tout à fait… Voici l'explication</span>`;
+        fbText.textContent = q.explanation;
+      }
+
+      if (btnVal) btnVal.style.display = `none`;
+      if (btnNext) btnNext.style.display = `inline-flex`;
+      if (btnNextLbl) {
+        btnNextLbl.textContent = appState.currentIndex === QUESTIONS.length - 1
+          ? `Voir mon badge et mon score`
+          : `Question suivante`;
+      }
+      refreshIcons();
+    }
+
+    async function goToNextQuestion() {
+      if (appState.currentIndex < QUESTIONS.length - 1) {
+        appState.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        await finishQuiz();
+      }
+    }
+
+    async function finishQuiz() {
+      const total = QUESTIONS.length;
+      const percent = Math.round((appState.score / total) * 100);
+      const badge = computeBadge(percent);
+
+      const newRecord = {
+        id: `rec_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        name: appState.currentPlayer,
+        score: appState.score,
+        total: total,
+        percent: percent,
+        badgeTitle: badge.title,
+        badgeTier: badge.tier,
+        dateIso: new Date().toISOString()
+      };
+
+      appState.records.unshift(newRecord);
+      await savePersistedState();
+      updateResultsCountPill();
+
+      const badgeSvgEl = document.getElementById(`end-badge-svg`);
+      const headlineEl = document.getElementById(`end-headline`);
+      const descEl = document.getElementById(`end-badge-desc`);
+      const scoreEl = document.getElementById(`end-score`);
+      const pctEl = document.getElementById(`end-percent`);
+      const badgeNameEl = document.getElementById(`end-badge-name`);
+      const reviewListEl = document.getElementById(`end-review-list`);
+
+      if (badgeSvgEl) badgeSvgEl.innerHTML = renderBadgeSvg(badge.tier);
+      if (headlineEl) headlineEl.textContent = `Félicitations ${appState.currentPlayer} !`;
+      if (descEl) descEl.textContent = badge.desc;
+      if (scoreEl) scoreEl.textContent = `${appState.score} / ${total}`;
+      if (pctEl) pctEl.textContent = `${percent} %`;
+      if (badgeNameEl) badgeNameEl.textContent = badge.title;
+
+      if (reviewListEl) {
+        reviewListEl.innerHTML = appState.answersLog.map((entry, idx) => `
+          <li class="review-row">
+            <div>
+              <span class="label-mono">Q${idx + 1} · ${escapeHtml(entry.theme)}</span>
+              <div style="font-weight: 600;">${escapeHtml(entry.prompt)}</div>
+            </div>
+            <span class="stamp ${entry.isCorrect ? `stamp-positive` : ``}" style="${entry.isCorrect ? `` : `background: var(--error-bg); color: var(--error); border: 1.5px solid var(--error);`}">
+              ${entry.isCorrect ? `Réussi` : `À revoir`}
+            </span>
+          </li>
+        `).join(``);
+      }
+
+      showPhase(`end`);
+    }
+
+    /* =========================================================================
+       TEACHER / PARENT RESULTS BOARD
+       ========================================================================= */
+    function renderResultsBoard() {
+      const totalEl = document.getElementById(`stat-total-players`);
+      const avgEl = document.getElementById(`stat-avg-pct`);
+      const bestScoreEl = document.getElementById(`stat-best-score`);
+      const bestPlayerEl = document.getElementById(`stat-best-player`);
+      const container = document.getElementById(`results-table-container`);
+      const filterInput = document.getElementById(`filter-name-input`);
+      const sortSelect = document.getElementById(`sort-select`);
+
+      const records = appState.records;
+
+      if (totalEl) totalEl.textContent = String(records.length);
+
+      if (records.length === 0) {
+        if (avgEl) avgEl.textContent = `—`;
+        if (bestScoreEl) bestScoreEl.textContent = `—`;
+        if (bestPlayerEl) bestPlayerEl.textContent = `Aucune partie pour l'instant`;
+
+        if (container) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <span class="stamp stamp-yellow">Aucun résultat enregistré</span>
+              <h3 class="subhead" style="margin: 0;">Le tableau de la classe est encore vide</h3>
+              <p style="margin: 0; max-width: 58ch;">
+                Dès qu'un élève aura saisi son prénom et terminé les 12 questions du quiz, son score, son pourcentage de réussite, son badge et sa date de passage apparaîtront ici automatiquement.
+              </p>
+              <button type="button" class="btn btn-primary" onclick="switchView('play')">
+                <i data-lucide="play" aria-hidden="true"></i>
+                <span>Lancer la première partie</span>
+              </button>
+            </div>
+          `;
+          refreshIcons();
+        }
+        return;
+      }
+
+      const avg = Math.round(records.reduce((acc, r) => acc + r.percent, 0) / records.length);
+      const best = records.reduce((top, r) => (r.score > top.score ? r : top), records[0]);
+
+      if (avgEl) avgEl.textContent = `${avg} %`;
+      if (bestScoreEl) bestScoreEl.textContent = `${best.score} / ${best.total}`;
+      if (bestPlayerEl) bestPlayerEl.textContent = `Obtenu par ${best.name} (${best.percent} %)`;
+
+      const query = filterInput ? filterInput.value.trim().toLowerCase() : ``;
+      const sortMode = sortSelect ? sortSelect.value : `date-desc`;
+
+      let filtered = records.filter((r) => r.name.toLowerCase().includes(query));
+
+      filtered.sort((a, b) => {
+        if (sortMode === `score-desc`) {
+          return b.percent - a.percent || new Date(b.dateIso) - new Date(a.dateIso);
+        }
+        if (sortMode === `name-asc`) {
+          return a.name.localeCompare(b.name, `fr`);
+        }
+        return new Date(b.dateIso) - new Date(a.dateIso);
+      });
+
+      if (!container) return;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <span class="label-mono">Aucun résultat correspondant</span>
+            <p style="margin: 0;">Aucun joueur ne correspond au filtre « ${escapeHtml(query)} ».</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-scroll">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Prénom</th>
+                <th>Score</th>
+                <th>Réussite</th>
+                <th>Badge</th>
+                <th>Date de passage</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map((r) => {
+                const isBest = r.score === best.score && best.score > 0;
+                return `
+                  <tr class="${isBest ? `is-top-row` : ``}">
+                    <td><strong>${escapeHtml(r.name)}</strong></td>
+                    <td><strong>${r.score}</strong> / ${r.total}</td>
+                    <td>
+                      <div class="pct-bar-wrap">
+                        <div class="pct-track" aria-hidden="true">
+                          <div class="pct-fill" style="width: ${r.percent}%;"></div>
+                        </div>
+                        <span><strong>${r.percent} %</strong></span>
+                      </div>
+                    </td>
+                    <td><span class="stamp ${r.percent >= 70 ? `stamp-yellow` : ``}">${escapeHtml(r.badgeTitle)}</span></td>
+                    <td class="label-mono">${escapeHtml(formatFrenchDate(r.dateIso))}</td>
+                  </tr>
+                `;
+              }).join(``)}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function exportResultsCsv() {
+      if (appState.records.length === 0) return;
+      const header = `Prenom;Score;Total;Pourcentage;Badge;Date`;
+      const rows = appState.records.map((r) => {
+        const cleanName = String(r.name).replace(/;/g, `,`);
+        const cleanBadge = String(r.badgeTitle).replace(/;/g, `,`);
+        const cleanDate = formatFrenchDate(r.dateIso);
+        return `${cleanName};${r.score};${r.total};${r.percent}%;${cleanBadge};${cleanDate}`;
+      });
+      const csvContent = `\uFEFF` + [header].concat(rows).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `resultats-seconde-guerre-mondiale.csv`
+        });
+      }
+    }
+
+    async function clearAllResults(btn) {
+      if (!btn || appState.records.length === 0) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Confirmer l'effacement`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Effacer tout`;
+
+      appState.records = [];
+      await savePersistedState();
+      updateResultsCountPill();
+      renderResultsBoard();
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      await loadPersistedState();
+      updateResultsCountPill();
+      renderResultsBoard();
+      refreshIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
